@@ -1,0 +1,42 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+secrets/
+/data/*.db
+/data/*.db-*
+
+# Local environments and caches
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Local data and credentials
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pem
+*.key
+credentials*.json
+*token*.json
+# Excluded project artifacts
+evidence/
+screenshots/
+test-results/
+plans/
+*plan*.md
+*.pdf
+*.doc
+*.docx
+chats/
+conversations/
+*screenshot*
+*.sqlite-*
