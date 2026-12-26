@@ -1,0 +1,94 @@
+Dashboard and Telegram integration
+Runtime: Python 3.12.10, FastAPI 0.168.5, Uvicorn 0.58.0, HTTPX 0.29.0,
+SQLite 3.49.1, psutil 7.2.2.
+All illustrative records and live integration checks used temporary SQLite databases.
+The original database, source documents and existing evidence retained their SHA-256 hashes.
+
+Automated tests
+Command: .\.venv\Scripts\python.exe -B -m unittest discover -v
+Expected: all previous and new tests pass.
+Observed: Ran 27 tests in 19.205s. OK. 14 previous and 13 new tests passed.
+Dependency check: PASS. No broken requirements found.
+
+Expected / observed results
+PASS  Five checks: 3/5 successful, 60% uptime, 1 incident, 3 decisions / matched.
+PASS  Successful latency (minimum, average, maximum): 120, 921.67, 2500 ms / matched.
+PASS  Dated fixture: last 24 hours include the slow success and exclude the older 10 ms sample.
+      Expected 120, 1310, 2500 ms and 75% over seven days / matched.
+PASS  Seven-day incident overlap: expected 2 incidents, one open, 30 s closed duration / matched.
+      Recovery exactly at the start of the week contributed zero incidents.
+PASS  Gaps, interval changes, skips and timeouts: flags present, skipped and missing observations
+      excluded, no successful latency for a timeout.
+PASS  Fake sender: repeated failures or slow checks produced one decision per transition.
+      Slow recovery included continued slowness in the one recovery message.
+PASS  Rejected, timed-out and failed deliveries stored sanitised outcomes. Monitoring continued
+      through at least three failed checks after a sender exception.
+PASS  Missing credentials disabled sending. Restart and previous-schema migration preserved
+      the original decision without replay. Local confirmation and private-chat matching used mocks.
+
+Automated test cases
+PASS  test_empty_dashboard_and_local_files
+PASS  test_failed_delivery_does_not_stop_monitoring
+PASS  test_hidden_setup_requires_local_confirmation_and_private_match
+PASS  test_missing_credentials_and_no_replay_after_restart
+PASS  test_notification_transitions_and_slow_recovery
+PASS  test_pending_summary_edit_delete_and_passive_refresh
+PASS  test_previous_database_upgrade_keeps_decisions_without_replay
+PASS  test_rejection_and_timeout_are_sanitised
+PASS  test_five_checks_in_dashboard
+PASS  test_incident_clipped_to_week_and_open_incident_excluded_from_duration
+PASS  test_recovery_exactly_at_week_start_has_no_overlap
+PASS  test_skips_gaps_timeout_and_interval_change
+PASS  test_window_boundaries_and_slow_success
+PASS  test_empty_history_and_skips_have_no_evaluated_data
+PASS  test_five_check_sequence
+PASS  test_slow_recovery_records_only_one_decision
+PASS  test_threshold_and_success_status_codes
+PASS  test_clock_gap_discards_interrupted_check_without_failure
+PASS  test_connection_failure_and_redirect_are_distinct
+PASS  test_three_planned_starts_in_fifteen_seconds
+PASS  test_timeout_includes_body_and_retains_available_status
+PASS  test_two_services_run_independently_and_busy_slots_are_skipped
+PASS  test_defaults_swagger_and_active_url_conflicts
+PASS  test_demo_control_validation_and_original_healthy_response
+PASS  test_edits_apply_to_new_checks_and_deletion_preserves_history
+PASS  test_rejects_invalid_urls_and_settings
+PASS  test_restart_preserves_open_incident_and_flags_recovery_gap
+
+Local integration, 127.0.0.1 ports 8000 and 8001
+Expected: two independent services, normal to slow, one incident for consecutive HTTP 500
+and timeout failures, then one recovery. Dashboard statistics must agree with SQLite.
+Observed: PASS. Payment interval 3 s. Product interval edited from 5 s to 4 s.
+Payment produced two slow responses (last 2506.51 ms), two HTTP 500 errors (last 352.88 ms),
+one timeout (5006.16 ms without an HTTP status), then two normal responses (last 133.30 ms).
+At the database comparison: 13/16 successes, 81.25% uptime, 1 skip and 1 closed incident
+lasting 11999.773 ms. Successful latency: 106.160 / 494.376 / 2506.506 ms (min / mean / max).
+SQL records and dashboard API agreed on count, uptime, successful latencies and chart sample count.
+The fake sender accepted slow, outage and recovery in order. Product continued during Payment failures.
+A final live recheck with sending disabled passed static-file, Swagger, incident and recovery checks.
+Both Uvicorn applications completed shutdown.
+
+Browser verification
+PASS  Empty dashboard, validation feedback, registration, editing, delete cancellation,
+      confirmed deletion, re-registration, manual refresh, five-second refresh and navigation.
+      Pending and No data changed to a single successful slow point (2510.19 ms).
+      The form preserved its values across refresh. No browser console errors or warnings were observed.
+PASS  Payment checks continued with the browser closed. All 37 archived Product rows survived deletion.
+PASS  Desktop at 1280 px, tablet at 1024 px, phone at 390 px. A clipped table at 1024 px
+      was corrected and rechecked. The table and container both measured 926 px after the fix.
+      Phone history stacked into labelled rows. No page overflow or section overlap was observed.
+
+Saved browser captures (JPEG browser output converted to PNG without changing the content)
+step4-dashboard.png (1280 x 720) shows Payment 16/19, 84.21%, 129.10 ms and Product 13/13,
+100%, 2508.94 ms. Both rows matched their SQLite samples.
+step4-service-detail.png (1264 x 1446) shows Payment 18/21, 85.71%, 391.51 ms mean,
+three failure markers and a gap between successful measurements. Data continued changing
+between captures and the earlier integration comparison.
+step4-incident-history.png (1220 x 475) shows the closed 12 s incident, two HTTP 500
+responses and one timeout without an HTTP status.
+
+Remaining limitations
+PENDING  Real Telegram setup, API acceptance and visibility on the phone require owner approval
+         and local setup. Tests used fake responses or disabled delivery. No real messages were sent.
+The rolling windows used dated fixtures and short live observations. Formal module verification
+and experimental trials remain outside this run.

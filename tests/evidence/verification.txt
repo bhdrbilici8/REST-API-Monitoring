@@ -1,0 +1,38 @@
+verification
+
+Automated tests
+.\.venv\Scripts\python.exe -B -m unittest discover -v
+Ran 14 tests in 17.380s. Result: OK.
+All configured test databases were temporary.
+
+Deterministic checks: expected and observed
+Evaluated checks: 5 / 5
+Successful checks: 3 / 3
+Failed checks: 2 / 2
+Estimated uptime: 60% / 60%
+Incidents: 1 / 1
+Notification decisions: 3 / 3
+Minimum, mean and maximum successful latency: 120, 921.67, 2500 ms / 120, 921.67, 2500 ms
+Planned starts within 15 seconds: 0, 5, 10 s / 0, 5, 10 s
+
+Local Uvicorn integration on ports 8000 and 8001
+Demo timings: normal HTTP 200 146.9 ms; slow HTTP 200 2503.8 ms; error HTTP 500 373.3 ms; timeout mode HTTP 200 6995.4 ms.
+Swagger UI and OpenAPI returned 200, both registrations returned 201, duplicate URL returned 409, invalid URL returned 422.
+Payment had 7 busy slots and a 5010.7 ms timeout without an HTTP status. Product completed 16 normal checks, including checks at its edited 0.5 s interval.
+monitor-first: graceful shutdown confirmed; port 8000 closed.
+Live metrics (evaluated, succeeded, failed, uptime percent, incidents, status): (5, 3, 2, 60.0, 1, 'Normal').
+Live minimum, mean and maximum successful latency in ms: 147.6, 952.0, 2548.6.
+Restart closed the same incident and marked its observation gap. All five evaluated timestamps were ordered. Notification decisions were slow, outage, recovery.
+  Normal: HTTP 200, 147.6 ms; error type: None.
+  Slow: HTTP 200, 2548.6 ms; error type: None.
+  Unavailable: HTTP 500, 373.2 ms; error type: http_error.
+  Unavailable: HTTP None, 5010.7 ms; error type: timeout.
+  Normal: HTTP 200, 159.8 ms; error type: None.
+Deletion returned 204, active detail returned 404, and 12 history rows remained unchanged.
+monitor-restart: graceful shutdown confirmed; port 8000 closed.
+demo: graceful shutdown confirmed; port 8001 closed.
+The default data/monitor.db has four empty tables and passed SQLite integrity_check.
+monitor-default-db: graceful shutdown confirmed; port 8000 closed.
+Integration checks passed. Both ports are closed.
+
+Observation-gap detection was also tested with a simulated clock interruption. Physical Windows sleep was not tested.
