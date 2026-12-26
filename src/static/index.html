@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Monitoring Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h6l4-10 5 18 4-11 2 3h3"/></svg>
+        API Monitor
+      </a>
+      <div class="sync">
+        <span id="updated"></span>
+        <button id="refresh" aria-label="Refresh now" title="Refresh now"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="alert" hidden></p>
+    <div id="view"><p>Loading services…</p></div>
+  </main>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="serviceForm" novalidate>
+      <h2 id="editorTitle">Add Service</h2>
+      <label>Service name<input name="name" required placeholder="Payment API" autocomplete="off"></label>
+      <label>Health URL
+        <select name="url" required>
+          <option>http://127.0.0.1:8001/payment/health</option>
+          <option>http://127.0.0.1:8001/product/health</option>
+        </select>
+      </label>
+      <div class="fields">
+        <label>Check interval (s)<input name="interval_seconds" type="number" step="any" value="60" required></label>
+        <label>Timeout (s)<input name="timeout_seconds" type="number" step="any" value="5" required></label>
+        <label>Slow threshold (ms)<input name="slow_threshold_ms" type="number" step="any" value="1000" required></label>
+      </div>
+      <p role="alert" hidden></p>
+      <div class="buttons"><button type="button" data-cancel>Cancel</button><button class="primary">Add Service</button></div>
+    </form>
+  </dialog>
+  <dialog id="removal" aria-labelledby="deleteTitle">
+    <form id="deleteForm">
+      <h2 id="deleteTitle">Delete service?</h2>
+      <p>Monitoring will stop for <strong id="deleteName"></strong>. Past measurements and incidents will be kept.</p>
+      <p role="alert" hidden></p>
+      <div class="buttons"><button type="button" data-cancel autofocus>Cancel</button><button class="danger">Delete service</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
