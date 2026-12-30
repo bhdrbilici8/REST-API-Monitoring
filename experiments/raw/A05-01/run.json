@@ -1,0 +1,26 @@
+{
+  "run_id": "A05-01",
+  "trial_key": "A05",
+  "group": "A",
+  "interval_s": 5,
+  "duration_s": 240,
+  "paths": [
+    "/payment/health"
+  ],
+  "expected_slots": 48,
+  "status": "valid",
+  "time_zero_utc": "2026-12-29T10:12:01.473752+00:00",
+  "monitor_pid": 21320,
+  "validation": {
+    "scheduled": 48,
+    "started": 46,
+    "skipped": 2,
+    "successful": 29,
+    "failed": 17,
+    "resources": 240,
+    "events": 4,
+    "recoveries": 3,
+    "within_1s": 46,
+    "completed_after_end": 0
+  }
+}

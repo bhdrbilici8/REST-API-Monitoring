@@ -1,0 +1,17 @@
+{
+  "completed_at_utc": "2026-12-29T10:11:54.572128+00:00",
+  "duration_s": 120,
+  "interval_s": 5,
+  "validation": {
+    "scheduled": 24,
+    "started": 24,
+    "skipped": 0,
+    "successful": 22,
+    "failed": 2,
+    "resources": 120,
+    "events": 2,
+    "recoveries": 1,
+    "within_1s": 24,
+    "completed_after_end": 0
+  }
+}

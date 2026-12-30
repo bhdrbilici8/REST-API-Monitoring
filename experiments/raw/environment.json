@@ -1,0 +1,18 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "packages": {
+    "fastapi": "0.168.5",
+    "uvicorn": "0.58.0",
+    "httpx": "0.29.0",
+    "psutil": "7.2.2"
+  },
+  "sqlite": "3.49.1",
+  "physical_cores": 12,
+  "logical_processors": 16,
+  "memory_mib": 16088.05,
+  "monitor": "Dedicated worker process running the project Monitor and Storage",
+  "test_api": "One separate loopback HTTP server process from the monitored worker",
+  "cpu_unit": "psutil process percent, where one fully used logical CPU is 100 percent",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H"
+}

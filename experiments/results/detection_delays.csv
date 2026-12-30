@@ -1,0 +1,25 @@
+run_id,round,interval_s,event,fault_start_s,fault_end_s,matching_failures,first_failed_slot_s,request_arrival_s,failure_decision_s,delay_s,status
+A05-01,A,5,Short outage,56.0,66.0,2,60.0,60.003247,60.360395,4.360395,Detected
+A05-01,A,5,Longer outage,92.0,157.0,13,95.0,95.003712,95.351617,3.351617,Detected
+A05-01,A,5,Timeout condition,189.0,206.0,2,190.0,190.002891,195.008771,6.008771,Detected
+A15-01,A,15,Short outage,56.0,66.0,1,60.0,60.01106,60.375845,4.375845,Detected
+A15-01,A,15,Longer outage,92.0,157.0,4,105.0,105.01051,105.376026,13.376026,Detected
+A15-01,A,15,Timeout condition,189.0,206.0,1,195.0,195.014398,200.014356,11.014356,Detected
+A30-01,A,30,Short outage,56.0,66.0,1,60.0,60.01164,60.367914,4.367914,Detected
+A30-01,A,30,Longer outage,92.0,157.0,2,120.0,120.016454,120.364733,28.364733,Detected
+A30-01,A,30,Timeout condition,189.0,206.0,0,,,,,Missed
+A60-01,A,60,Short outage,56.0,66.0,1,60.0,60.021843,60.370878,4.370878,Detected
+A60-01,A,60,Longer outage,92.0,157.0,1,120.0,120.007002,120.3642,28.3642,Detected
+A60-01,A,60,Timeout condition,189.0,206.0,0,,,,,Missed
+B60-01,B,60,Short outage,76.0,86.0,0,,,,,Missed
+B60-01,B,60,Longer outage,112.0,177.0,1,120.0,120.03541,120.383546,8.383546,Detected
+B60-01,B,60,Timeout condition,209.0,226.0,0,,,,,Missed
+B30-01,B,30,Short outage,76.0,86.0,0,,,,,Missed
+B30-01,B,30,Longer outage,112.0,177.0,2,120.0,120.013485,120.370681,8.370681,Detected
+B30-01,B,30,Timeout condition,209.0,226.0,1,210.0,210.012931,215.008836,6.008836,Detected
+B15-01,B,15,Short outage,76.0,86.0,0,,,,,Missed
+B15-01,B,15,Longer outage,112.0,177.0,4,120.0,120.00937,120.356439,8.356439,Detected
+B15-01,B,15,Timeout condition,209.0,226.0,2,210.0,210.0125,215.002972,6.002972,Detected
+B05-01,B,5,Short outage,76.0,86.0,2,80.0,80.02515,80.37809,4.37809,Detected
+B05-01,B,5,Longer outage,112.0,177.0,13,115.0,115.02301,115.368441,3.368441,Detected
+B05-01,B,5,Timeout condition,209.0,226.0,2,210.0,210.024167,215.029006,6.029006,Detected

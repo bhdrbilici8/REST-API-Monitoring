@@ -1,0 +1,1 @@
+Pilot attempt 1 | Interrupted during cleanup. Windows could not remove the temporary SQLite file because the export connection was still open. No pilot samples were retained or used. The export connection now closes before temporary file cleanup.

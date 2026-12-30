@@ -1,0 +1,26 @@
+{
+  "run_id": "B60-01",
+  "trial_key": "B60",
+  "group": "B",
+  "interval_s": 60,
+  "duration_s": 240,
+  "paths": [
+    "/payment/health"
+  ],
+  "expected_slots": 4,
+  "status": "valid",
+  "time_zero_utc": "2026-12-29T10:28:10.752736+00:00",
+  "monitor_pid": 15424,
+  "validation": {
+    "scheduled": 4,
+    "started": 4,
+    "skipped": 0,
+    "successful": 3,
+    "failed": 1,
+    "resources": 240,
+    "events": 4,
+    "recoveries": 1,
+    "within_1s": 4,
+    "completed_after_end": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "phone2-02",
+  "trial_key": "phone2",
+  "group": "phone",
+  "interval_s": 5,
+  "duration_s": 40,
+  "paths": [
+    "/payment/health"
+  ],
+  "expected_slots": 8,
+  "status": "valid",
+  "time_zero_utc": "2026-12-29T10:57:00.541893+00:00",
+  "monitor_pid": 15472,
+  "validation": {
+    "scheduled": 8,
+    "started": 8,
+    "skipped": 0,
+    "successful": 6,
+    "failed": 2,
+    "resources": 40,
+    "events": 1,
+    "recoveries": 1,
+    "within_1s": 8,
+    "completed_after_end": 0
+  }
+}

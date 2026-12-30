@@ -1,0 +1,35 @@
+{
+  "run_id": "capacity10-01",
+  "trial_key": "capacity10",
+  "group": "capacity",
+  "interval_s": 5,
+  "duration_s": 60,
+  "paths": [
+    "/capacity/01/health",
+    "/capacity/02/health",
+    "/capacity/03/health",
+    "/capacity/04/health",
+    "/capacity/05/health",
+    "/capacity/06/health",
+    "/capacity/07/health",
+    "/capacity/08/health",
+    "/capacity/09/health",
+    "/capacity/10/health"
+  ],
+  "expected_slots": 120,
+  "status": "valid",
+  "time_zero_utc": "2026-12-29T10:46:32.404101+00:00",
+  "monitor_pid": 20128,
+  "validation": {
+    "scheduled": 120,
+    "started": 120,
+    "skipped": 0,
+    "successful": 120,
+    "failed": 0,
+    "resources": 60,
+    "events": 0,
+    "recoveries": 0,
+    "within_1s": 120,
+    "completed_after_end": 0
+  }
+}

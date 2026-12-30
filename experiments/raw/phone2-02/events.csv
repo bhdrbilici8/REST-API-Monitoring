@@ -1,0 +1,2 @@
+run_id,service_path,event,mode,start_offset_s,end_offset_s,started_at_utc,ended_at_utc,start_marker_offset_s,end_marker_offset_s
+phone2-02,/payment/health,Phone outage,error,12,25,2026-12-29T10:57:12.541893+00:00,2026-12-29T10:57:25.541893+00:00,12.000232800000049,25.006698799999867

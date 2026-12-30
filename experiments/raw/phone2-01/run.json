@@ -1,0 +1,15 @@
+{
+  "run_id": "phone2-01",
+  "trial_key": "phone2",
+  "group": "phone",
+  "interval_s": 5,
+  "duration_s": 40,
+  "paths": [
+    "/payment/health"
+  ],
+  "expected_slots": 8,
+  "status": "interrupted",
+  "time_zero_utc": "2026-12-29T10:54:04.228431+00:00",
+  "monitor_pid": 2184,
+  "reason": "RuntimeError: The operator closed the stopwatch."
+}

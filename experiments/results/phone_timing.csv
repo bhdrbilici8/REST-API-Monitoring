@@ -1,0 +1,4 @@
+cycle,run_id,cycle_status,fault_start_s,fault_end_s,stopwatch_resolution_s,outage_api_outcome,outage_api_accepted_at_utc,outage_api_delay_s,outage_visible_delay_s,outage_visibility,recovery_api_outcome,recovery_api_accepted_at_utc,recovery_api_delay_s,recovery_visible_delay_s,recovery_visibility,visibility
+phone1,phone1-01,Completed,12.0,25.0,0.1,accepted,2026-12-29T10:53:36.676865+00:00,3.876,5.4,Observed,accepted,2026-12-29T10:53:46.378604+00:00,0.578,,Unverified,Observed
+phone2,phone2-02,Completed,12.0,25.0,0.1,accepted,2026-12-29T10:57:16.575819+00:00,4.034,4.9,Observed,accepted,2026-12-29T10:57:26.155446+00:00,0.614,1.2,Observed,Observed
+phone3,phone3-01,Completed,12.0,25.0,0.1,accepted,2026-12-29T10:57:58.389315+00:00,3.827,4.8,Observed,accepted,2026-12-29T10:58:08.249380+00:00,0.687,1.5,Observed,Observed

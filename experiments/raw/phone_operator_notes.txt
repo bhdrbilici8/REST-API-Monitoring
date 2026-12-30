@@ -1,0 +1,4 @@
+The first Telegram setup attempt failed before any transmission. Setup succeeded when retried.
+phone1-01: The operator confirmed pressing Space as soon as the outage message appeared in the phone's bot chat. The recovery message was seen without a stopwatch mark.
+phone2-01: The stopwatch was closed during the cycle to resolve confusion about the expected HTTP 500 message. This interrupted attempt is excluded from the timing analysis.
+phone2-02 and phone3-01: The operator confirmed seeing and marking the new outage and recovery messages in both cycles.

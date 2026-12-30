@@ -1,0 +1,5 @@
+run_id,paths,duration_s,interval_s,slots_per_path,scheduled,started,skipped,successful,failed,resources,events,recoveries,within_1s,completed_after_end,within_1s_percent,connection_failures,timeouts,verdict
+capacity01-01,1,60,5,12,12,12,0,12,0,60,0,0,12,0,100.0,0,0,Pass
+capacity05-01,5,60,5,12,60,60,0,60,0,60,0,0,60,0,100.0,0,0,Pass
+capacity10-01,10,60,5,12,120,120,0,120,0,60,0,0,120,0,100.0,0,0,Pass
+capacity20-01,20,60,5,12,240,240,0,239,1,60,0,1,240,0,100.0,1,0,Fail

@@ -1,0 +1,5 @@
+interval_s,round_A,round_B,detected,injected,detection_percent
+5,Detected,Detected,2,2,100
+15,Detected,Missed,1,2,50
+30,Detected,Missed,1,2,50
+60,Detected,Missed,1,2,50

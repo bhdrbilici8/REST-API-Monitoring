@@ -1,0 +1,3 @@
+run_id,kind,observed_offset_s,method,display_resolution_s,reaction_time_included
+phone1-01,outage,17.44155689999934,Shared PC stopwatch and operator key or click,0.1,True
+phone1-01,recovery,,Shared PC stopwatch and operator key or click,0.1,True
