@@ -1,0 +1,25 @@
+R3 | Metrics verification
+2026-12-29T09:44:09.398428+00:00
+Temporary SQLite database. Deterministic measurements.
+
+Empty history: expected Pending and no measurements. Observed Pending, No data, 0 evaluated. PASS
+HTTP 200 at 1000 ms: expected Normal, observed Normal. PASS
+HTTP 200 at 1000.001 ms: expected Slow, observed Slow. PASS
+
+Offset | Input | Expected | Observed | Error | Verdict
+0 s | HTTP 200, 120 ms | Normal | Normal | - | PASS
+5 s | HTTP 200, 2500 ms | Slow | Slow | - | PASS
+10 s | HTTP 500, 350 ms | Unavailable | Unavailable | http_error | PASS
+15 s | Timeout, 5000 ms | Unavailable | Unavailable | timeout | PASS
+20 s | HTTP 200, 145 ms | Normal | Normal | - | PASS
+evaluated_checks: expected 5, observed 5. PASS
+successful_checks: expected 3, observed 3. PASS
+failed_checks: expected 2, observed 2. PASS
+estimated_uptime_percent: expected 60, observed 60.0. PASS
+incident_count: expected 1, observed 1. PASS
+closed_incident_duration_ms: expected 10000, observed 10000.0. PASS
+min_successful_latency_ms: expected 120, observed 120.0. PASS
+average_successful_latency_ms: expected 921.67, observed 921.67. PASS
+max_successful_latency_ms: expected 2500, observed 2500.0. PASS
+Expected 3 decisions. Observed 3 (slow, outage, recovery). PASS
+Separate connection failure: expected Unavailable and no HTTP status. Observed Unavailable, connection_failure and no status. PASS
