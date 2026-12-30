@@ -28,7 +28,17 @@ htmlcov/
 credentials*.json
 *token*.json
 # Excluded project artifacts
-evidence/
+/evidence/
+/tests/evidence/*
+!/tests/evidence/R1-services.png
+!/tests/evidence/R2-timing.csv
+!/tests/evidence/R3-metrics.txt
+!/tests/evidence/R4-overview.png
+!/tests/evidence/R4-detail.png
+!/tests/evidence/Dashboard and Telegram integration verification.txt
+!/tests/evidence/R5-phone.png
+!/tests/evidence/R5-redacted.txt
+!/tests/evidence/R6-history.png
 screenshots/
 test-results/
 plans/
@@ -36,6 +46,7 @@ plans/
 *.pdf
 *.doc
 *.docx
+!/report (thesis)/REST API Uptime and Latency Monitoring System.docx
 chats/
 conversations/
 *screenshot*
